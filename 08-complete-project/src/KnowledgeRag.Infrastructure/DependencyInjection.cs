@@ -6,6 +6,7 @@ using KnowledgeRag.Infrastructure.Ai;
 using KnowledgeRag.Infrastructure.Chunking;
 using KnowledgeRag.Infrastructure.Jobs;
 using KnowledgeRag.Infrastructure.Persistence;
+using KnowledgeRag.Infrastructure.Persistence.Configurations;
 using KnowledgeRag.Infrastructure.Search;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;

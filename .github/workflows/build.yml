@@ -1,0 +1,31 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+
+      - name: Build every example
+        run: |
+          set -e
+          for project in $(find . -path ./08-complete-project -prune -o -name "*.csproj" -print); do
+            echo "::group::$project"
+            dotnet build "$project" -c Release
+            echo "::endgroup::"
+          done
+
+      - name: Build the complete project
+        run: dotnet build 08-complete-project/KnowledgeRag.sln -c Release
+
+      - name: Run the chunking demo (no model needed)
+        run: dotnet run --project 05-chunking/src/Chunking -c Release --no-build

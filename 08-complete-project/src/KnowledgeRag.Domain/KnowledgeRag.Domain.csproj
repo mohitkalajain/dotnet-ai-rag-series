@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Domain has no dependencies on frameworks, databases or AI libraries. -->
+</Project>

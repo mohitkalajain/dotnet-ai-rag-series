@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="..\KnowledgeRag.Application\KnowledgeRag.Application.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Persistence: PostgreSQL + pgvector -->
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="9.0.4" />
+    <PackageReference Include="Pgvector.EntityFrameworkCore" Version="0.2.2" />
+    <!-- Background jobs -->
+    <PackageReference Include="Hangfire.AspNetCore" Version="1.8.17" />
+    <PackageReference Include="Hangfire.PostgreSql" Version="1.20.10" />
+    <!-- Resilience (Polly v8 under the hood) for HttpClient calls to Ollama -->
+    <PackageReference Include="Microsoft.Extensions.Http.Resilience" Version="9.5.0" />
+  </ItemGroup>
+</Project>

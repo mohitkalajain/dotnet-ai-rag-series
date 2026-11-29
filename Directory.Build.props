@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <AiSeriesTargetFramework Condition="'$(AiSeriesTargetFramework)' == ''">net9.0</AiSeriesTargetFramework>
+    <TargetFramework>$(AiSeriesTargetFramework)</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+  </PropertyGroup>
+</Project>

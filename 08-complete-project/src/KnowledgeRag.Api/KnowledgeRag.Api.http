@@ -1,0 +1,64 @@
+@host = http://localhost:5080
+
+### Health
+GET {{host}}/health
+
+### Upload a document as JSON
+POST {{host}}/api/documents/text
+Content-Type: application/json
+
+{
+  "title": "Northwind Refund Policy",
+  "fileName": "refund-policy.md",
+  "content": "# Northwind Store — Refund Policy\n\n## Eligibility\nCustomers can request a full refund within 30 days of delivery. Perishable goods can only be refunded within 48 hours of delivery and only if they arrived damaged.\n\n## Refund timelines\nCard refunds take 5–7 business days. UPI and wallet refunds usually arrive within 24 hours."
+}
+
+### List documents (wait until status = Ready)
+GET {{host}}/api/documents
+
+### Retrieval only — which chunks would be used?
+GET {{host}}/api/search?q=how long do UPI refunds take&topK=3
+
+### Ask a question
+POST {{host}}/api/chat/ask
+Content-Type: application/json
+
+{
+  "question": "How long do UPI refunds take?"
+}
+
+### Follow-up with history (query rewriting kicks in)
+POST {{host}}/api/chat/ask
+Content-Type: application/json
+
+{
+  "question": "and for cards?",
+  "history": [
+    { "role": "user", "content": "How long do UPI refunds take?" },
+    { "role": "assistant", "content": "UPI and wallet refunds usually arrive within 24 hours [1]." }
+  ]
+}
+
+### Streaming answer (Server-Sent Events)
+POST {{host}}/api/chat/ask/stream
+Content-Type: application/json
+
+{
+  "question": "Can I return flowers that arrived damaged?"
+}
+
+### Out-of-scope question → "I don't know based on the available documents."
+POST {{host}}/api/chat/ask
+Content-Type: application/json
+
+{
+  "question": "Does Northwind sell gaming laptops?"
+}
+
+### Validation error → 400 ProblemDetails
+POST {{host}}/api/chat/ask
+Content-Type: application/json
+
+{
+  "question": ""
+}

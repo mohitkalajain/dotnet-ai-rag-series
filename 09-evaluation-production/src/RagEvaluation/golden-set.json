@@ -1,0 +1,16 @@
+[
+  { "question": "How long do I have to return perishable food?", "source": "refund-policy.md", "mustContain": "48 hours" },
+  { "question": "When will my card refund show up?", "source": "refund-policy.md", "mustContain": "5–7 business days" },
+  { "question": "I paid with UPI, how fast is the refund?", "source": "refund-policy.md", "mustContain": "24 hours" },
+  { "question": "Can I get my money back for a gift card?", "source": "refund-policy.md", "mustContain": "Gift cards" },
+  { "question": "What is the minimum order for free delivery?", "source": "shipping.md", "mustContain": "₹999" },
+  { "question": "How much does express shipping cost?", "source": "shipping.md", "mustContain": "₹149" },
+  { "question": "Do you deliver outside India?", "source": "shipping.md", "mustContain": "40 countries" },
+  { "question": "My package hasn't moved for a week, what should I do?", "source": "shipping.md", "mustContain": "7 days" },
+  { "question": "How long is the warranty on a blender?", "source": "warranty.md", "mustContain": "24-month" },
+  { "question": "Is a phone that fell in water covered?", "source": "warranty.md", "mustContain": "water damage" },
+  { "question": "I bought a second-hand laptop, does the warranty still apply?", "source": "warranty.md", "mustContain": "original invoice" },
+  { "question": "How much discount do 100 points give?", "source": "loyalty-program.md", "mustContain": "₹50" },
+  { "question": "What happens to my points if I return an order?", "source": "loyalty-program.md", "mustContain": "removed" },
+  { "question": "How many points do I need for Gold?", "source": "loyalty-program.md", "mustContain": "2,000 points" }
+]
